@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat UI – Friend Messages</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-900 flex items-center justify-center h-screen text-white">
+
+<!-- CHAT APP -->
+<div class="w-full max-w-md h-[620px] bg-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+
+  <!-- HEADER -->
+  <div class="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-indigo-500 to-violet-600">
+    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold">
+      R
+    </div>
+    <div>
+      <p class="font-semibold">Sachin Tendulkar</p>
+      <p class="text-xs text-white/80">online</p>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div id="chatBox" class="flex-1 p-4 space-y-3 overflow-y-auto">
+
+    <!-- Friend messages -->
+    <div class="flex">
+      <div class="bg-slate-700 px-4 py-2 rounded-xl max-w-xs">
+        Hey 👋
+      </div>
+    </div>
+
+    <div class="flex">
+      <div class="bg-slate-700 px-4 py-2 rounded-xl max-w-xs">
+        Are you coming to the match tomorrow?
+      </div>
+    </div>
+
+    <div class="flex justify-end">
+      <div class="bg-indigo-600 px-4 py-2 rounded-xl max-w-xs">
+        Yeah! 😄
+      </div>
+    </div>
+
+    <div class="flex">
+      <div class="bg-slate-700 px-4 py-2 rounded-xl max-w-xs">
+        Nice!
+      </div>
+    </div>
+
+  </div>
+
+  <!-- INPUT -->
+  <div class="p-4 bg-slate-900 flex gap-2">
+    <input
+      id="messageInput"
+      type="text"
+      placeholder="Type a message..."
+      class="flex-1 bg-slate-800 px-4 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+    />
+    <button
+      onclick="sendMessage()"
+      class="bg-indigo-600 px-5 py-2 rounded-xl hover:scale-105 transition"
+    >
+      Send
+    </button>
+  </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+  const chatBox = document.getElementById("chatBox");
+  const messageInput = document.getElementById("messageInput");
+
+  function sendMessage() {
+    const text = messageInput.value.trim();
+    if (!text) return;
+
+    // Your message
+    chatBox.innerHTML += `
+      <div class="flex justify-end">
+        <div class="bg-indigo-600 px-4 py-2 rounded-xl max-w-xs">
+          ${text}
+        </div>
+      </div>
+    `;
+
+    messageInput.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Fake friend reply
+    setTimeout(() => {
+      chatBox.innerHTML += `
+        <div class="flex">
+          <div class="bg-slate-700 px-4 py-2 rounded-xl max-w-xs">
+            👍 Sounds good!
+          </div>
+        </div>
+      `;
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }, 1200);
+  }
+
+  messageInput.addEventListener("keypress", function (e) {
+    if (e.key === "Enter") sendMessage();
+  });
+</script>
+
+</body>
+</html>
